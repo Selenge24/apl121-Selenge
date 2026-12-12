@@ -1,2 +1,0 @@
-1
-bat dornod 5 5 5 5
