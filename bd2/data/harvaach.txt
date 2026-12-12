@@ -1,0 +1,7 @@
+6
+bat dornod 7 8 9 7
+bold uvs 6 5 4 4
+saran huvsgul 9 9 9 9
+bat dornod 8 9 10 8
+bold uvs 5 6 7 8
+saran huvsgul 9 9 10 9
