@@ -46,6 +46,31 @@ void haruulah(struct Harvaach list[], int too) {
         printf("%-4d %-12s %-12s %5d\n", j + 1, list[j].ner, list[j].aimag, list[j].niit);
     }
 }
+void haih(struct Harvaach list[], int too) {
+    char ner[30];
+    printf("Haih ner: ");
+    scanf("%29s", ner);
+    for (int j = 0; j < too; j++) {
+        if (strcmp(list[j].ner, ner) == 0) {
+            printf("Oldloo: %s %s %d\n", list[j].ner, list[j].aimag, list[j].niit);
+            return;
+        }
+    }
+    printf("Oldsongui\n");
+}
+
+void erembeleh(struct Harvaach list[], int too) {
+    for (int a = 0; a < too - 1; a++) {
+        for (int b = 0; b < too - a - 1; b++) {
+            if (list[b].niit < list[b + 1].niit) {
+                struct Harvaach t = list[b];
+                list[b] = list[b + 1];
+                list[b + 1] = t;
+            }
+        }
+    }
+    printf("Erembelellee\n");
+}
 
 int main() {
     struct Harvaach list[MAX];
@@ -61,8 +86,8 @@ int main() {
                     else printf("Jagsaalt duussen\n");
                     break;
             case 2: haruulah(list, too);   break;
-            case 3: printf("haih\n");      break;
-            case 4: printf("erembeleh\n"); break;
+            case 3: haih(list, too);       break;
+            case 4: erembeleh(list, too);  break;
             case 0: printf("Bayartai\n");  break;
         }
     } while (songolt != 0);
