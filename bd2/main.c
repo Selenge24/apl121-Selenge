@@ -27,6 +27,42 @@ int niitOnoo(int onoo[], int n) {
     return onoo[n - 1] + niitOnoo(onoo, n - 1);
 }
 
+void hadgalah(struct Harvaach list[], int too) {
+    FILE *f = fopen("data/harvaach.txt", "w");
+    if (f == NULL) {
+        printf("Fail neegdsengui\n");
+        return;
+    }
+    fprintf(f, "%d\n", too);
+    for (int j = 0; j < too; j++) {
+        fprintf(f, "%s %s %d %d %d %d\n", list[j].ner, list[j].aimag,
+                list[j].onoo[0], list[j].onoo[1], list[j].onoo[2], list[j].onoo[3]);
+    }
+    fclose(f);
+}
+
+int achaalah(struct Harvaach list[]) {
+    FILE *f = fopen("data/harvaach.txt", "r");
+    int too = 0;
+    if (f == NULL) return 0;
+    if (fscanf(f, "%d", &too) != 1) {
+        fclose(f);
+        return 0;
+    }
+    if (too > MAX) too = MAX;
+    for (int j = 0; j < too; j++) {
+        if (fscanf(f, "%29s %29s %d %d %d %d", list[j].ner, list[j].aimag,
+                   &list[j].onoo[0], &list[j].onoo[1],
+                   &list[j].onoo[2], &list[j].onoo[3]) != 6) {
+            too = j;
+            break;
+        }
+        list[j].niit = niitOnoo(list[j].onoo, 4);
+    }
+    fclose(f);
+    return too;
+}
+
 void nemeh(struct Harvaach *h, int *too) {
     char buf[30];
     printf("Ner: ");
@@ -46,6 +82,7 @@ void haruulah(struct Harvaach list[], int too) {
         printf("%-4d %-12s %-12s %5d\n", j + 1, list[j].ner, list[j].aimag, list[j].niit);
     }
 }
+
 void haih(struct Harvaach list[], int too) {
     char ner[30];
     printf("Haih ner: ");
@@ -74,7 +111,7 @@ void erembeleh(struct Harvaach list[], int too) {
 
 int main() {
     struct Harvaach list[MAX];
-    int too = 0;
+    int too = achaalah(list);
     int songolt;
 
     do {
@@ -88,7 +125,9 @@ int main() {
             case 2: haruulah(list, too);   break;
             case 3: haih(list, too);       break;
             case 4: erembeleh(list, too);  break;
-            case 0: printf("Bayartai\n");  break;
+            case 0: hadgalah(list, too);
+                    printf("Hadgallaa. Bayartai\n");
+                    break;
         }
     } while (songolt != 0);
 
