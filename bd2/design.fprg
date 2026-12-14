@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="design"/>
+        <attribute name="authors" value="user"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-12 11:49:06 PM"/>
+        <attribute name="created" value="dXNlcjtXSU4tSjNMU09NOFQ2TlE7MjAyNi0xMi0xMjsxMToxMTo0NSBQTTsyNzk2"/>
+        <attribute name="edited" value="dXNlcjtXSU4tSjNMU09NOFQ2TlE7MjAyNi0xMi0xMjsxMTo0OTowNiBQTTszOzI5MTQ="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="too, songolt, i" type="Integer" array="False" size=""/>
+            <declare name="ner" type="String" array="True" size="100"/>
+            <declare name="niit" type="Integer" array="True" size="100"/>
+            <assign variable="too" expression="0"/>
+            <do expression="songolt != 0">
+                <output expression="&quot;1. Nemeh 2.Haruulah 4.Erembeleh 0.Garah&quot;" newline="True"/>
+                <input variable="songolt"/>
+                <if expression="songolt == 1">
+                    <then>
+                        <input variable="ner[too]"/>
+                        <input variable="niit[too]"/>
+                        <assign variable="too" expression="too + 1"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="songolt == 2">
+                    <then>
+                        <for variable="i" start="0" end="too - 1 " direction="inc" step="1">
+                            <output expression="ner[i] &amp; &quot; &quot; &amp; niit[i]" newline="True"/>
+                        </for>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="songolt == 4">
+                    <then>
+                        <call expression="Erembeleh(ner, niit, too)"/>
+                    </then>
+                    <else/>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="Erembeleh" type="None" variable="">
+        <parameters>
+            <parameter name="niit" type="Integer" array="True"/>
+            <parameter name="ner" type="String" array="True"/>
+            <parameter name="too" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="a, b, t" type="Integer" array="False" size=""/>
+            <declare name="s" type="String" array="False" size=""/>
+            <for variable="a" start="0" end="too - 2" direction="inc" step="1">
+                <for variable="b" start="0" end="too - a - 2" direction="inc" step="1">
+                    <if expression="niit[b] &lt; niit[b + 1]">
+                        <then>
+                            <assign variable="t" expression="niit[b]"/>
+                            <assign variable="niit[b]" expression="niit[b + 1]"/>
+                            <assign variable="niit[b + 1]" expression="t"/>
+                            <assign variable="s" expression="ner[b]"/>
+                            <assign variable="ner[b]" expression="ner[b + 1]"/>
+                            <assign variable="ner[b + 1]" expression="s"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
